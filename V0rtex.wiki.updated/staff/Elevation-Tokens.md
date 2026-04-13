@@ -98,22 +98,22 @@ After use, `"used"` becomes `true` and `"used_date"` is added. The token can nev
 
 ## Granting Elevated Permissions — What's Available
 
-| Permission | What it grants |
-|------------|---------------|
-| `fs.read.external` | Read files/folders outside `V0rtex_System/` — high risk, user is warned |
-| `fs.write.zip` | Write `.zip` files in plugin's subfolder |
-| `fs.write.json` | Write `.json` files in plugin's subfolder |
-| `fs.write.xml` | Write `.xml` files in plugin's subfolder |
-| `fs.write.csv` | Write `.csv` files in plugin's subfolder |
-| `fs.write.html` | Write `.html` files in plugin's subfolder |
-| `fs.write.pdf` | Write `.pdf` files in plugin's subfolder |
-| `fs.read.v0rtex.logs` | Read `debug_log/` |
-| `fs.read.v0rtex.reports` | Read `reports/` |
-| `net.background` | Outbound network in a background thread (must be declared in header) |
-| `net.listen` | Open a local network listener or socket |
-| `proc.read` | Read list of running processes |
-| `sys.read.registry` | Read Windows registry keys |
-| `sys.read.env` | Read system environment variables |
+| Permission | API call | What it grants |
+|------------|----------|---------------|
+| `fs.read.external` | `vx.fs.read_external(path)` | Read files/folders outside `V0rtex_System/` — high risk, user is warned |
+| `fs.write.zip` | `vx.fs.write_file(name, data, "zip")` | Write `.zip` files in plugin's subfolder |
+| `fs.write.json` | `vx.fs.write_file(name, data, "json")` | Write `.json` files in plugin's subfolder |
+| `fs.write.xml` | `vx.fs.write_file(name, data, "xml")` | Write `.xml` files in plugin's subfolder |
+| `fs.write.csv` | `vx.fs.write_file(name, data, "csv")` | Write `.csv` files in plugin's subfolder |
+| `fs.write.html` | `vx.fs.write_file(name, data, "html")` | Write `.html` files in plugin's subfolder |
+| `fs.write.pdf` | `vx.fs.write_file(name, data, "pdf")` | Write `.pdf` files in plugin's subfolder |
+| `fs.read.v0rtex.logs` | `vx.fs.read_logs()` | Read `debug_log/` |
+| `fs.read.v0rtex.reports` | `vx.fs.read_reports()` | Read `reports/` |
+| `net.background` | `vx.net.background_request(method, url, **kwargs)` | Outbound network in a background thread (must be declared in header) |
+| `net.listen` | `vx.net.listen(host, port, handler)` | Open a local network listener or socket |
+| `proc.read` | `vx.proc.list_processes()` | Read list of running processes |
+| `sys.read.registry` | `vx.sys.read_registry(key_path, value_name=None)` | Read Windows registry keys |
+| `sys.read.env` | `vx.sys.read_env()` | Read system environment variables |
 
 ---
 

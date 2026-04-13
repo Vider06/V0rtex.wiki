@@ -41,22 +41,40 @@ Permanently blocked. No override, no setting, no button. Checked at every startu
 
 ## Verified API Surface
 
-Available to Verified plugins and above. All calls are read-only or additive:
+Available to Verified plugins and above. All calls are read-only or additive. Unverified plugins cannot use any of these — every call raises `PluginPermissionError` if the plugin class is `Unverified`.
 
-| API | Description |
-|-----|-------------|
+| API call | Description |
+|----------|-------------|
 | `vx.ui.add_tab(name, frame)` | Register a new tab in the main tab bar |
 | `vx.ui.add_menu_entry(label, callback)` | Add an entry to the plugin menu section |
 | `vx.ui.notify(message, level)` | Status bar notification (`info`, `warning`, `error`) |
-| `vx.ui.get_theme()` | Read current UI theme colors and font sizes |
-| `vx.scan.get_last_result()` | Read the most recent scan result |
-| `vx.scan.on_scan_complete(callback)` | Register callback after each scan |
-| `vx.scan.get_history(limit)` | Read the last N scan results |
-| `vx.ioc.get_last_extracted()` | IOC list from the most recently analyzed file |
-| `vx.notes.append(text)` | Append a line to the notes scratchpad |
+| `vx.ui.get_theme()` | Read current UI theme colors and font sizes — returns a dict with color keys, `font`, `font_bold`, `font_small` |
+| `vx.scan.get_last_result()` | Read the most recent scan result as a dict (from DB) |
+| `vx.scan.on_scan_complete(callback)` | Register a callback to be invoked after each scan |
+| `vx.scan.get_history(limit=10)` | Read the last N scan results as a list of dicts |
+| `vx.ioc.get_last_extracted()` | IOC dict from the most recently analyzed file |
+| `vx.notes.append(text)` | Append a line to `notes.txt` in the V0RTEX base directory |
 | `vx.version.get()` | Read the current V0RTEX version string |
 
 Any call outside this list raises `PluginPermissionError`.
+
+---
+
+## Elevated API Surface
+
+Available only to `Elevated` and `V0RTEX-Made` plugins. The `vx.fs`, `vx.net`, `vx.proc`, and `vx.sys` namespaces are not wired at all for `Verified` or `Unverified` plugins. Each method also checks that the specific permission token is present in the plugin's granted permissions — missing permission raises `PluginPermissionError`.
+
+| API call | Required permission | Description |
+|----------|-------------------|-------------|
+| `vx.fs.read_external(path)` | `fs.read.external` | Read any file outside `V0rtex_System/` — returns raw bytes |
+| `vx.fs.write_file(filename, data, fmt)` | `fs.write.<fmt>` | Write a file in the plugin's subfolder; `fmt` must be one of `zip json xml csv html pdf` |
+| `vx.fs.read_logs()` | `fs.read.v0rtex.logs` | Read all `.log`/`.txt` files in `debug_log/` — returns `{filename: content}` |
+| `vx.fs.read_reports()` | `fs.read.v0rtex.reports` | Read all `.html`/`.txt`/`.json` files under `reports/` — returns `{rel_path: content}` |
+| `vx.net.background_request(method, url, **kwargs)` | `net.background` | Fire an outbound HTTP request in a background daemon thread — returns a result box `[{"status": ..., "body": ...}]` |
+| `vx.net.listen(host, port, handler)` | `net.listen` | Open a TCP listener socket; each accepted connection is passed to `handler(conn, addr)` in a daemon thread — returns the server socket |
+| `vx.proc.list_processes()` | `proc.read` | List running processes — returns a list of dicts with `name/pid/mem` (Windows) or `user/pid/cpu/mem/cmd` (Linux/macOS) |
+| `vx.sys.read_registry(key_path, value_name=None)` | `sys.read.registry` | Read a Windows registry key or value — Windows only, raises `PluginPermissionError` on other platforms |
+| `vx.sys.read_env()` | `sys.read.env` | Return a copy of all environment variables as a dict |
 
 ---
 
@@ -64,22 +82,22 @@ Any call outside this list raises `PluginPermissionError`.
 
 Granted individually by Vider_06. Each must be declared in the plugin header and is displayed to the user before loading.
 
-| Permission | Description |
-|------------|-------------|
-| `fs.read.external` | Read files/folders outside `V0rtex_System/` — **High risk, explicit warning shown** |
-| `fs.write.zip` | Create `.zip` files in plugin's subfolder |
-| `fs.write.json` | Create `.json` files in plugin's subfolder |
-| `fs.write.xml` | Create `.xml` files in plugin's subfolder |
-| `fs.write.csv` | Create `.csv` files in plugin's subfolder |
-| `fs.write.html` | Create `.html` files in plugin's subfolder |
-| `fs.write.pdf` | Create `.pdf` files in plugin's subfolder |
-| `fs.read.v0rtex.logs` | Read `debug_log/` |
-| `fs.read.v0rtex.reports` | Read `reports/` |
-| `net.background` | Outbound network in background thread (must be declared in header) |
-| `net.listen` | Open a local network listener or socket |
-| `proc.read` | Read list of running processes |
-| `sys.read.registry` | Read Windows registry keys |
-| `sys.read.env` | Read system environment variables |
+| Permission | API call | Description |
+|------------|----------|-------------|
+| `fs.read.external` | `vx.fs.read_external(path)` | Read files/folders outside `V0rtex_System/` — **High risk, explicit warning shown** |
+| `fs.write.zip` | `vx.fs.write_file(name, data, "zip")` | Create `.zip` files in plugin's subfolder |
+| `fs.write.json` | `vx.fs.write_file(name, data, "json")` | Create `.json` files in plugin's subfolder |
+| `fs.write.xml` | `vx.fs.write_file(name, data, "xml")` | Create `.xml` files in plugin's subfolder |
+| `fs.write.csv` | `vx.fs.write_file(name, data, "csv")` | Create `.csv` files in plugin's subfolder |
+| `fs.write.html` | `vx.fs.write_file(name, data, "html")` | Create `.html` files in plugin's subfolder |
+| `fs.write.pdf` | `vx.fs.write_file(name, data, "pdf")` | Create `.pdf` files in plugin's subfolder |
+| `fs.read.v0rtex.logs` | `vx.fs.read_logs()` | Read `debug_log/` |
+| `fs.read.v0rtex.reports` | `vx.fs.read_reports()` | Read `reports/` |
+| `net.background` | `vx.net.background_request(method, url, **kwargs)` | Outbound network in background thread (must be declared in header) |
+| `net.listen` | `vx.net.listen(host, port, handler)` | Open a local network listener or socket |
+| `proc.read` | `vx.proc.list_processes()` | Read list of running processes |
+| `sys.read.registry` | `vx.sys.read_registry(key_path, value_name=None)` | Read Windows registry keys |
+| `sys.read.env` | `vx.sys.read_env()` | Read system environment variables |
 
 ---
 

@@ -78,31 +78,63 @@ Each plugin gets its own subfolder. Files outside the subfolder are forbidden.
 Available only to Verified plugins and above. Import the API surface from the host:
 
 ```python
-import vx  # injected by V0RTEX at load time
+import vx
 
-# Add a new tab
 my_frame = tk.Frame()
 vx.ui.add_tab("My Plugin", my_frame)
 
-# Show a notification
 vx.ui.notify("Analysis complete", "info")
 
-# Get the last scan result
 result = vx.scan.get_last_result()
 
-# Register a post-scan callback
 def on_scan(result):
     pass
 vx.scan.on_scan_complete(on_scan)
 
-# Get current theme
+history = vx.scan.get_history(limit=10)
+
+iocs = vx.ioc.get_last_extracted()
+
 theme = vx.ui.get_theme()
 
-# Append to notes
 vx.notes.append("Found C2: 1.2.3.4")
+
+ver = vx.version.get()
 ```
 
 Any call outside the permitted list raises `PluginPermissionError`.
+
+---
+
+## Using the Elevated API
+
+Available only to `Elevated` and `V0RTEX-Made` plugins. The `vx.fs`, `vx.net`, `vx.proc`, and `vx.sys` namespaces are not available to `Verified` or `Unverified` plugins — they are not wired. Each method also checks at runtime that the specific permission token was granted; if not, it raises `PluginPermissionError`.
+
+```python
+import vx
+
+raw = vx.fs.read_external("C:\\Users\\user\\targets.txt")
+
+dest = vx.fs.write_file("output", data, "json")
+dest = vx.fs.write_file("archive", zipped_bytes, "zip")
+
+logs = vx.fs.read_logs()
+
+reports = vx.fs.read_reports()
+
+result_box = vx.net.background_request("GET", "https://api.example.com/feed",
+                                        headers={"Authorization": "Bearer token"},
+                                        timeout=10)
+
+srv = vx.net.listen("127.0.0.1", 9000, my_handler_func)
+
+procs = vx.proc.list_processes()
+
+val = vx.sys.read_registry("HKEY_LOCAL_MACHINE\\Software\\MyApp", "Version")
+all_vals = vx.sys.read_registry("HKEY_CURRENT_USER\\Software\\MyApp")
+
+env = vx.sys.read_env()
+```
 
 ---
 
@@ -171,7 +203,7 @@ Threads must terminate in `on_unload()`. No user or system data may be sent with
 3. Open a submission issue in the [V0RTEX Plugin Hub](https://github.com/Vider06/V0rtex-Plugin-Official)
 4. The S.E.A. will review, sign, and update the manifest if approved
 
-See [Verification Workflow](Verification-Workflow) for the full S.E.A. process.
+See [Verification Workflow](../Staff/Verification-Workflow) for the full S.E.A. process.
 
 ---
 
@@ -208,4 +240,4 @@ Self-declaring `Elevated` in the header without approval is a Level 4 violation 
 | Impersonating Verified/Elevated/V0RTEX-Made | **4 — Immediate** |
 | Bypassing class verification | **4 — Immediate** |
 
-Full violation table: see [Violation Handling](Violation-Handling).
+Full violation table: see [Violation Handling](../Staff/Violation-Handling).
