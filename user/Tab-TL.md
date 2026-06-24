@@ -1,20 +1,29 @@
 # Tab — TL (Timeline)
 
-Chronological chart of your entire scan history from `scan_history.db`.
+Visual scan history chart showing activity over time.
 
 ---
 
-## What It Shows
+## What it shows
 
-Each scan plotted by:
-- **Verdict** — color-coded: green (Clean), yellow (Suspicious), red (Malicious)
-- **File type** — grouped by extension
-- **Entropy** — reflected in point size/intensity
-
-Hover any point for file name, verdict, timestamp, and entropy. Click to open the full scan report.
+- Number of files scanned per time unit (hour / day / week)
+- Verdict breakdown per bar: malicious (red), suspicious (orange), clean (green), YARA hit (yellow)
+- Hover any bar to see exact counts
 
 ---
 
-## Notes
+## Controls
 
-All scans including previous sessions are included. The full table view is in **CFG → SCAN HISTORY**.
+| Control | Effect |
+|---------|--------|
+| **Granularity** | Switch between hourly, daily, weekly view |
+| **Date range** | Filter to a specific date window |
+| **Refresh** | Reload from the database |
+| **Export** | Save the chart as a PNG image |
+
+---
+
+## Tips
+
+- Use the TL tab after a batch scan to quickly see which time windows had the most detections.
+- The chart reads directly from `scan_history.db` — all historical sessions are included, not just the current one.

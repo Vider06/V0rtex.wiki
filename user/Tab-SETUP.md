@@ -1,27 +1,44 @@
 # Tab — SETUP
 
-The in-app setup and reinstall wizard — no restart required.
+In-app reinstall wizard. Runs the same setup sequence as the first-launch wizard without closing V0RTEX.
 
 ---
 
-## What You Can Do
+## When to use
 
-Reinstall dependencies · Reinstall YARA engine · Reconfigure paths · Full in-place reinstall (preserves config, rules, and scan history) · Re-add Defender exclusions · Reinstall tshark
-
----
-
-## When to Use
-
-- After updating Python to a new major version
-- After a failed dependency install
-- When moving the V0RTEX folder to a different location
-- After a system migration or reimaging
-- If YARA stops working after a Windows update
+- A required dependency failed to install and you want to retry
+- A new Python package was released that fixes a known issue
+- You want to reset the folder structure without losing config, rules, or scan history
+- After a major Python upgrade
 
 ---
 
-## Notes
+## What it does
 
-- A timestamped backup ZIP is automatically created before any reinstall operation.
-- Reinstalling does not reset API keys, YARA rules, scan history, or notes.
-- For full uninstall, use `v0rtex_uninstall.py` from `installation_media/`.
+Same sequence as first launch:
+
+1. Dependency check — identifies missing or outdated packages
+2. Bulk pip install — reinstalls all dependencies
+3. YARA engine verification — reinstalls if broken
+4. Folder structure check — recreates any missing directories
+5. Config validation — recreates `config.json` if missing or corrupted
+6. Database check — recreates `scan_history.db` if missing
+7. tshark detection — re-scans registry and PATH
+
+---
+
+## What it does NOT touch
+
+- Existing `config.json` (your API keys and settings)
+- `scan_history.db` (your scan history)
+- `yara_rules/` (your YARA rule sets)
+- `whitelist.txt`
+- `notes.txt`
+- Any reports
+
+---
+
+## Tips
+
+- If V0RTEX shows errors about missing modules, run SETUP before anything else.
+- SETUP is non-destructive by design — safe to run at any time.

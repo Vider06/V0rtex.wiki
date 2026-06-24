@@ -1,6 +1,6 @@
 # Tab — IOC
 
-Automatic extraction and intelligence enrichment of indicators of compromise.
+Automatic extraction and intelligence enrichment of indicators of compromise, plus IMPHASH analysis and RAT config extraction.
 
 ---
 
@@ -29,46 +29,103 @@ Targeted extraction with custom regex patterns — for non-standard formats or i
 
 ---
 
+## Sub-tab: REPUT
+
+Bulk IP and domain reputation lookup via AbuseIPDB, OTX, GreyNoise, and Shodan simultaneously.
+
+---
+
+## Sub-tab: IMPHASH
+
+Computes the PE import hash (imphash) for a file — a fingerprint of its imported DLL functions used for malware family clustering.
+
+| Feature | Details |
+|---------|---------|
+| Single file | Browse and compute imphash instantly |
+| Bulk mode | Process an entire folder, export results |
+| VT link | Generates a direct VirusTotal search URL for the imphash |
+| Requires | `pefile` (installed by setup wizard) |
+
+Imphash is particularly effective at grouping samples from the same malware family even when they have different file hashes.
+
+---
+
 ## Sub-tab: MITRE
 
 Maps extracted IOCs to MITRE ATT&CK techniques. Windows API calls are automatically matched to technique IDs (e.g., `CreateRemoteThread` → T1055). Clickable links to the official MITRE website.
 
 ---
 
-## Sub-tab: Feed
+## Sub-tab: SECRETS
+
+Detects embedded sensitive data: API keys, credentials, private keys, cloud tokens, high-entropy strings. Uses the bundled `secret_scanner.py` module.
+
+---
+
+## Sub-tab: FEEDS
 
 Import external threat feed files (CSV, JSON, TXT) and cross-reference them against extracted IOCs. Files stored in `threat_feeds/`.
 
 ---
 
-## Sub-tab: Reputation
+## Sub-tab: STATS
 
-Bulk IP and domain reputation lookup via AbuseIPDB, OTX, GreyNoise, and Shodan simultaneously.
+Aggregate statistics across all extracted IOCs for the current session: counts by type, top domains, top IPs.
 
 ---
 
-## Sub-tab: Secrets
+## Sub-tab: IOCEXP
 
-Detects embedded sensitive data: API keys, credentials, private keys, cloud tokens, high-entropy strings. Uses the bundled `secret_scanner.py` module.
+Export extracted IOCs in structured formats: CSV, JSON, STIX — ready for import into SIEMs or threat platforms.
+
+---
+
+## Sub-tab: SCORE
+
+Composite threat score (0–100) for the analyzed file based on IOC reputation, count, and type weighting. Scores are saved to the scan database and visible in CFG → SCAN HISTORY.
+
+---
+
+## Sub-tab: CORRELATE
+
+Cross-reference IOCs from multiple scan sessions to find shared infrastructure — IPs or domains appearing in more than one sample. Useful for campaign tracking.
+
+---
+
+## Sub-tab: CONFIG — RAT Config Extractor
+
+Extracts embedded C2 configuration from known RAT families directly from binary samples:
+
+| Family | Extracted fields |
+|--------|----------------|
+| **AgentTesla** | SMTP credentials, email targets |
+| **AsyncRAT** | C2 host/port, mutex, AES key |
+| **njRAT** | C2 host/port, campaign ID, mutex |
+| **RedLine** | C2 endpoint, build tag |
+
+---
+
+## Sub-tab: ACTOR
+
+Maps extracted IOCs to known threat actor profiles and campaigns via OTX and AbuseIPDB. Shows associated pulses, TTPs, and historical context.
+
+---
+
+## Sub-tab: GEOIP
+
+Geolocates extracted IP addresses: country, ASN, organization. Displayed as a table and optionally on a map view.
+
+---
+
+## Sub-tab: TIMELINE
+
+Chronological timeline of behavioral IOCs — useful when combined with sandbox output to correlate network activity with process events.
 
 ---
 
 ## Tips
 
 - Run IOC extraction immediately after a positive YARA hit — it quickly maps what the file is communicating with and what techniques it uses.
-- Use **Secrets** on any unknown binary — hardcoded credentials are common in commodity malware.
-
----
-
-## Additional Sub-tabs
-
-| Sub-tab | What it does |
-|---------|-------------|
-| **Stats** | Aggregate statistics across all extracted IOCs for the current session: counts by type, top domains, top IPs |
-| **IOC Export** | Export extracted IOCs in structured formats: CSV, JSON, STIX — ready for import into SIEMs or threat platforms |
-| **Threat Score** | Composite threat score for the analyzed file based on IOC reputation, count, and type weighting |
-| **Correlate** | Cross-reference IOCs from multiple files to find shared infrastructure — IPs or domains appearing in more than one sample |
-| **Config** | IOC extraction settings: which types to extract, regex customization, minimum string length |
-| **Actor** | Threat actor lookup — map extracted IOCs to known threat actor profiles and campaigns |
-| **GeoIP** | Geolocate extracted IP addresses: country, ASN, organization |
-| **Behavioral Timeline** | Chronological timeline of behavioral IOCs — useful when combined with sandbox output |
+- Use **SECRETS** on any unknown binary — hardcoded credentials are common in commodity malware.
+- Use **CORRELATE** across multiple samples from the same incident to identify shared C2 infrastructure.
+- **IMPHASH** is most useful for PE files — non-PE files will return no results.

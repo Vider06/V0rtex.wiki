@@ -1,6 +1,16 @@
 # Tab — HOME
 
-The HOME tab is the main dashboard of V0RTEX. It gives a real-time overview of your session at a glance.
+The HOME tab is the main dashboard of V0RTEX. It gives a real-time overview of your session at a glance and provides quick navigation to every other tab.
+
+---
+
+## Sub-tabs
+
+| Sub-tab | Description |
+|---------|-------------|
+| **DASHBOARD** | Live counters, recent scans table, quick actions panel, threat level bar |
+| **INFO** | V0RTEX build info, API list, feature summary |
+| **README** | In-app README viewer |
 
 ---
 
@@ -25,7 +35,7 @@ A visual indicator of the overall threat level for the current session. Updates 
 
 ## Recent Scans Table
 
-Shows the most recent scan results with file name, verdict, detection count, timestamp, and YARA hits. **Clicking any row** opens the full scan report popup for that file.
+Shows the most recent scan results with file name, verdict, detection count, timestamp, and YARA hits. Clicking any row opens the full scan report popup for that file.
 
 ---
 
@@ -46,3 +56,4 @@ Shows the most recent scan results with file name, verdict, detection count, tim
 
 - Use **Add Folder** to batch-scan a directory — results appear as each file finishes.
 - **AutoScan** + **Watch Folder** turns V0RTEX into a passive monitor: drop files into the watched folder and results appear automatically.
+- The **INFO** sub-tab shows the full API list and feature summary without leaving the dashboard.

@@ -1,8 +1,8 @@
-# Tab — AI Assistant
+# Tab — AI
 
-The AI tab integrates a local AI model (via [Ollama](https://ollama.com)) directly into V0RTEX for assisted malware analysis. All processing runs locally — no data leaves your machine.
+The AI tab integrates a local language model via [Ollama](https://ollama.com) directly into V0RTEX for assisted malware analysis. All processing runs locally — no data leaves your machine.
 
-> **Status:** The AI module is an advanced optional feature. It requires Ollama to be installed and a model to be running. It is not required for any other V0RTEX functionality.
+> **Status:** Optional feature. Requires Ollama installed and a model loaded. Not required for any other V0RTEX functionality.
 
 ---
 
@@ -14,8 +14,8 @@ The AI tab integrates a local AI model (via [Ollama](https://ollama.com)) direct
 | **CONFIG** | Ollama URL, timeout, history length, scrub settings, autostart |
 | **MODELS** | Browse and select available Ollama models |
 | **SETTINGS** | Guardian settings, log level, streaming, thinking mode |
-| **TERMINAL** | Command terminal with allowlist — limited commands, guardian-validated |
-| **GUARDIAN** | Status and log of the V0RTEX Security layer |
+| **TERMINAL** | Command terminal with allowlist — guardian-validated before execution |
+| **GUARDIAN** | Status display and log for V0RTEX Security |
 
 ---
 
@@ -23,37 +23,48 @@ The AI tab integrates a local AI model (via [Ollama](https://ollama.com)) direct
 
 Press **START AI** in the ASSISTANT sub-tab. V0RTEX runs a startup sequence:
 
-1. Security layer initialization (animated splash)
+1. V0RTEX Security (Guardian) initialization — animated splash
 2. Autodestruct system armed
-3. Policy and skills injected into context
+3. AI policy and skills injected into context
 4. Chat becomes active
 
 ---
 
 ## What the AI Can Do
 
-The AI can help with analysis tasks such as:
+The AI helps with analysis tasks such as:
 
 - Explaining YARA rule matches or PE header anomalies
 - Summarizing IOC extraction results
 - Suggesting MITRE ATT&CK mappings for observed behaviors
-- Navigating V0RTEX features via voice-like instructions
+- Navigating V0RTEX tabs directly via structured actions (`NAV`)
+- Reading files from `AI_WORK/` and returning analysis
+- Executing terminal commands (guardian-validated before running)
 
-The AI can trigger certain V0RTEX actions directly (e.g., scan a file, move a file to the work area, enable a feature) when instructed. Results are fed back into the conversation automatically.
+The AI can trigger V0RTEX actions by outputting structured JSON. Results are automatically fed back into the conversation.
 
 ---
 
-## Security
+## Security — V0RTEX Security (Guardian)
 
-The AI runs behind a security layer called **V0RTEX Security** that:
+The AI runs behind a security layer that:
 
-- Filters inputs and outputs for dangerous patterns
-- Validates all terminal commands against an allowlist before execution
-- Detects context loss and automatically reinjects policy and skills
-- Monitors for response loops and halts with a recovery prompt if detected
-- Uses a lockdown overlay (red screen) on severe violations
+- Filters all inputs and outputs for dangerous patterns
+- Sanitizes `current_input.txt` before the AI processes it
+- Validates every terminal command against an allowlist before execution
+- Detects context loss (6 patterns) and automatically reinjects policy and skills
+- Monitors for response loops — max 3 fix attempts, then recommends TERMINATE & RESET
+- Triggers a red/black lockdown overlay on severe violations
 
 **V0RTEX Security is always active when the AI is running.** It cannot be disabled from the UI.
+
+---
+
+## TERMINAL Sub-tab
+
+A command-line terminal inside V0RTEX controlled by the guardian. The AI can request terminal commands, but each one is validated against an allowlist before execution. If blocked, the AI receives an explicit rejection message with the reason.
+
+The terminal can also be used manually — the same allowlist applies.
 
 ---
 
@@ -65,20 +76,32 @@ Use the **TERMINATE** button. This:
 - Cleans up the AI sector working files
 - Resets the chat history
 
-If the AI becomes unresponsive, use **TERMINATE & RESET** from the neuron popup or the GUARDIAN sub-tab.
+If the AI becomes unresponsive, use **TERMINATE & RESET** from the GUARDIAN sub-tab.
 
 ---
 
 ## Autodestruct (Panic)
 
-If the AI sector needs to be wiped urgently (e.g., the AI has been compromised or is in an unrecoverable state), V0RTEX includes an autodestruct system. This is triggered from the command line, not from the UI. See [AI System Internals](AI-Internals) for technical details.
+If the AI sector needs to be wiped urgently, V0RTEX includes a command-line autodestruct system:
 
-For a broader emergency involving V0RTEX itself (not just the AI sector), see [V0RTEX Panic](V0RTEX-Panic).
+```bash
+python vx_autodestruction.py --panic-level <1-4> [--model <model_name>]
+```
+
+| Level | Action |
+|-------|--------|
+| 1 | Wipe `AI_SECTOR/` |
+| 2 | Level 1 + remove specified model |
+| 3 | Level 2 + remove all Ollama models |
+| 4 | Level 3 + uninstall Ollama |
+
+See [AI System Internals](AI-Internals) for full technical details.
 
 ---
 
 ## Tips
 
-- The **CONFIG** sub-tab lets you adjust the Ollama URL if your instance is on a different port or host.
-- For best results, use a model with good instruction-following — `phi3:mini` is a tested option for lower-end hardware.
+- `phi3:mini` is a tested model for lower-end hardware.
 - The AI does not have access to your API keys or the contents of `config.json`.
+- The **CONFIG** sub-tab lets you adjust the Ollama URL if your instance is on a different port or host.
+- Extended chat logs (including thinking blocks if enabled) are written to `extended_chat.log` in `AI_SECTOR/`.

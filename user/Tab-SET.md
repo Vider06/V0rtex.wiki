@@ -1,24 +1,49 @@
-# Tab — SET (Global Settings)
+# Tab — SET (Settings)
 
-All global preferences in nine categories. Changes save immediately to `config.json`.
+Global application settings for V0RTEX. All changes apply immediately without restarting.
 
 ---
 
-| Category | Key settings |
-|----------|-------------|
-| **Interface** | Theme, font size, tab layout, window behavior |
-| **Scan** | Scan depth, auto-report, timeout, hash algorithms, parallel threads |
-| **Privacy** | Auto-send to VT, anonymous mode (strips paths from reports), log retention |
-| **Paths** | Override rules, reports, quarantine, PCAP, drop folder paths |
-| **Network** | API timeout, retry count, rate limiting delay, proxy |
-| **Defense** | Auto-quarantine threshold, watchdog sensitivity, self-defense toggle |
-| **Notifications** | Desktop alerts, sound, email (requires SMTP config) |
-| **Advanced** | Debug verbosity, experimental features, performance mode |
-| **Automatic Actions** | Post-scan automation: auto-VT, auto-report, auto-quarantine, auto-IOC, auto-MITRE |
+## Sections
+
+### General
+- Language and locale
+- Date/time format
+- Default file browser starting directory
+- Scan auto-start on file drop toggle
+
+### Performance
+- Scan thread count (parallel file processing)
+- API request delay (rate limit protection)
+- YARA compilation cache on/off
+- Log verbosity level
+
+### Privacy
+- Auto-censor logs (redacts IPs, usernames, emails from log files)
+- Keep uncensored copy in `debug_log/UNCENSORED/`
+- Clear scan history on exit toggle
+
+### Advanced
+- Danger popup suppression (DANGER POPUP settings)
+- tshark path override
+- Python executable path override
+- API timeout in seconds
+- Max scan history rows
+
+### Notifications
+- Desktop notification on scan complete
+- Sound on YARA hit
+- Status bar blink on new detection
+
+### Network
+- HTTP proxy URL for all outbound requests
+- TOR toggle (routes API lookups through TOR if configured in NET tab)
+- Connection timeout
 
 ---
 
 ## Tips
 
-- Enable **anonymous mode** in shared or corporate environments to avoid logging paths that may contain sensitive data.
-- **Automatic Actions** lets you build a fully automated triage pipeline with no manual steps.
+- Enable **Auto-censor logs** if you share debug logs with others — it strips usernames from file paths, IP addresses, and email addresses automatically.
+- Increase scan thread count on machines with many cores to speed up batch scanning.
+- Set API request delay to at least 1 second if you have a free VirusTotal key — the free tier enforces a rate limit of 4 requests per minute.

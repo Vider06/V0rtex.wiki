@@ -1,34 +1,49 @@
-# Updating
-
-Built-in updater in **CFG → UPDATER**.
+# Updating V0RTEX
 
 ---
 
-## Workflow
+## Built-in Updater
 
-1. Download new `v0rtex.py` from GitHub
-2. Create timestamped backup ZIP (config, rules, reports, database)
-3. Replace running `v0rtex.py`
-4. Detect and update external launcher if present
-5. Run full dependency reinstall pipeline
+Open **CFG → UPDATER** and click **Check for Updates**.
 
----
+V0RTEX fetches `version.txt` and `update_manifest.json` from the GitHub `Windows_Release` (or your OS branch) and compares against the running version.
 
-## What Is Preserved
+If an update is available:
+1. The changelog for the new version is shown in the panel
+2. Click **Apply Update** to download the new `v0rtex.py`
+3. V0RTEX backs up the current file as `v0rtex.py.update_bak`
+4. The new file is written and V0RTEX relaunches via the trampoline
 
-| Item | Preserved? |
-|------|-----------|
-| `config.json` | ✅ |
-| `scan_history.db` | ✅ |
-| `whitelist.txt` | ✅ |
-| `notes.txt` | ✅ |
-| `rules/` and `rules/external/` | ✅ |
-| `reports/` | ✅ |
-| `plugins/` | ✅ |
-| `v0rtex.py` | ⬆ Replaced |
+All config, rules, scan history, and reports are preserved.
 
 ---
 
-## Rollback
+## Emergency Rollback
 
-Restore the backup ZIP created before the update via **PROT → Backup** or the Recovery Terminal.
+If an update breaks something:
+
+**PROT → BACKUP → Emergency Rollback**
+
+This instantly reverts `v0rtex.py` to the most recent backup (`.update_bak`, `.bak`, or `.pre_rollback`). No internet connection required.
+
+---
+
+## Manual Update
+
+```bash
+git pull origin Windows_Release
+```
+
+Or download the latest `v0rtex.py` from the [Releases](https://github.com/Vider06/V0rtex/releases) page and replace the existing file.
+
+---
+
+## Auto-Update Toggle
+
+**CFG → UPDATER → Auto-check on startup** — checks for updates silently each time V0RTEX opens. Never applies an update without your click.
+
+---
+
+## Update Log
+
+All update events are logged in **CFG → UPDATE LOG** — checks, downloads, applies, rollbacks, and errors with timestamps.

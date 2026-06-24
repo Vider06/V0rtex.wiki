@@ -1,8 +1,8 @@
-# S.E.A. Overview
+# S.E.A. — Security & Enforcement Authority
 
-**S.E.A.** — *Security & Enforcement Authority* — is the moderation and enforcement body responsible for reviewing plugins, managing the official repository, handling violations, and running the S.E.A. account system.
+The **S.E.A.** (Security & Enforcement Authority) is V0RTEX's moderation body. It is responsible for reviewing, verifying, and enforcing rules in the V0RTEX plugin ecosystem.
 
-The S.E.A. is run by Vider_06 and authorized staff members. All enforcement decisions are final unless an appeal process applies (see [Violation Handling](Violation-Handling)).
+> The S.E.A. is **not** the D.V.V. (Dipartimento di Verifica V0RTEX) — the D.V.V. does not exist in V0RTEX. The correct name is **S.E.A.** always.
 
 ---
 
@@ -10,56 +10,35 @@ The S.E.A. is run by Vider_06 and authorized staff members. All enforcement deci
 
 | Area | Description |
 |------|-------------|
-| **Plugin review** | Review submitted plugins for code quality, correctness, and policy compliance |
-| **Signing** | Digitally sign approved plugins and update the manifest |
-| **Enforcement** | Issue violations, suspend or ban plugins and accounts |
-| **Elevation grants** | Evaluate and grant Elevated permissions on a case-by-case basis |
-| **Manifest maintenance** | Keep `manifest.json` in the Plugin-Official repo current |
-| **Banned list** | Maintain `banned.json` in the Banned-Plugins repo |
-| **Account management** | Create, revoke, and restore S.E.A. moderator accounts |
+| **Plugin verification** | Review and sign community plugins for Verified status |
+| **Elevation requests** | Evaluate and grant Elevated permissions on behalf of the Author |
+| **Violation enforcement** | Issue, escalate, and resolve violation levels (1–4) |
+| **Banned plugin registry** | Maintain the `V0rtex-Banned-Plugins` repository |
+| **Manifest maintenance** | Keep the plugin manifest in `V0rtex-Plugin-Official` accurate |
 
 ---
 
-## Staff Roles
+## Structure
 
-| Role | Permissions |
-|------|------------|
-| `moderator` | Review submissions, issue Level 1 warnings, flag for senior review |
-| `senior_moderator` | Issue Level 1 and Level 2 violations, suspend plugins |
-| `reviewer` | Review code and provide analysis; no enforcement action |
-| *(Author)* | Full authority — Vider_06 only. Issue any level, grant Elevated, permanent bans |
+The S.E.A. operates under the authority of Vider_06, who retains final say on all decisions. S.E.A. members can:
 
-Roles are assigned by the S.E.A. Admin Console. Account credentials are managed through the S.E.A. system.
-
----
-
-## Tooling
-
-The S.E.A. uses two internal tools:
-
-| Tool | Who uses it |
-|------|------------|
-| [`sea_admin.py`](SEA-Admin) | Vider_06 (Author) only — account creation, elevation tokens, public JSON management |
-| [`sea_moderation_tool.py`](SEA-Tool) | All authorized S.E.A. staff — plugin review, violations, manifest updates |
-
-Both tools require authentication. The admin console is protected by a master key known only to Vider_06.
+- Review and approve/reject plugin submissions
+- Issue Level 1 and Level 2 violations independently
+- Recommend Level 3 and Level 4 bans (requires Author confirmation)
 
 ---
 
 ## Repositories
 
-| Repository | URL | Content |
-|-----------|-----|---------|
-| V0rtex-Plugin-Official | [github.com/Vider06/V0rtex-Plugin-Official](https://github.com/Vider06/V0rtex-Plugin-Official) | Manifest, verified plugins, account registry |
-| V0rtex-Banned-Plugins | [github.com/Vider06/V0rtex-Banned-Plugins](https://github.com/Vider06/V0rtex-Banned-Plugins) | Banned plugin list |
-
-See [Repositories](Repositories) for detailed structure.
+| Repository | S.E.A. role |
+|-----------|------------|
+| [V0rtex-Plugin-Official](https://github.com/Vider06/V0rtex-Plugin-Official) | Maintain manifest, sign Verified plugins, process update requests |
+| [V0rtex-Banned-Plugins](https://github.com/Vider06/V0rtex-Banned-Plugins) | Add and document banned plugin entries |
 
 ---
 
-## S.E.A. Principles
+## Key Principles
 
-- Reviews are conducted in good faith but carry no warranty
-- Every plugin update triggers a full re-review from scratch
-- Enforcement is consistent — rules apply equally regardless of who submitted the plugin
-- Appeals are allowed at Level 2 (one appeal) and Level 3 (within 7 days). Level 4 bans have no appeal path
+- Violations are documented and transparent — developers are notified via their plugin's Discussion thread
+- All Level 3 and Level 4 decisions are final and documented
+- S.E.A. members operate with confidentiality for all reported vulnerabilities and sensitive enforcement cases
