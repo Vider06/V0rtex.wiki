@@ -2,8 +2,6 @@
 
 The **S.E.A.** (Security & Enforcement Authority) is V0RTEX's moderation body. It is responsible for reviewing, verifying, and enforcing rules in the V0RTEX plugin ecosystem.
 
-> The S.E.A. is **not** the D.V.V. (Dipartimento di Verifica V0RTEX) — the D.V.V. does not exist in V0RTEX. The correct name is **S.E.A.** always.
-
 ---
 
 ## Responsibilities
