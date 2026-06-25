@@ -1,6 +1,6 @@
 # Tab — SET (Settings)
 
-Global application settings for V0RTEX. All changes apply immediately without restarting.
+Global application settings for V0RTEX. Most changes apply immediately without restarting.
 
 ---
 
