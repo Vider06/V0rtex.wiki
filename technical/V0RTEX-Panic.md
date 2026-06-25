@@ -1,4 +1,5 @@
 # V0RTEX Panic
+> **INFO!** This system is deprecated at this point. I have implemented it at a good 86% we can say. Still, VSEAS will take the spot. This will be used as a local fallback.
 
 > **Status:** Planned — dedicated implementation session. Not yet part of `v0rtex.py`.
 
