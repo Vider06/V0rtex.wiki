@@ -40,7 +40,7 @@ Supported services:
 | GreyNoise | API key |
 | HybridAnalysis | API key |
 
-All keys stored locally in `config.json`. Never transmitted to any V0RTEX server.
+All keys stored locally in `config.json`. Never transmitted to any V0RTEX server. (There is no such a thing as a "V0rtex server" i ain't rich)
 
 ---
 
